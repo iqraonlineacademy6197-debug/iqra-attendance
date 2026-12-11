@@ -27,10 +27,18 @@
   #splash{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;transition:opacity .4s}
   #splash img{width:150px;height:150px}
   #splash p{color:#0f766e;font-family:Arial,sans-serif;font-size:13px;letter-spacing:2px;margin-top:10px;font-weight:700}
+  #rbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#0B0B0B;color:#fff;border-top:3px solid #0f766e;padding:12px 14px;align-items:center;gap:10px;font:600 13px Arial,sans-serif}
+  body.hasrem #rbar{display:flex}
+  body.hasrem #frame{height:calc(100% - 74px)}
+  #rbar .rt{flex:1;min-width:0;line-height:1.35}
+  #rbar button{flex:none;border:0;border-radius:9px;padding:11px 15px;font:700 13px Arial,sans-serif}
+  #renable{background:#0f766e;color:#fff}
+  #rclose{background:none;color:#9ca3af;font-size:20px;padding:4px 6px}
 </style>
 </head>
 <body>
 <div id="ibar"><img src="1-circ-512.png" alt=""><div class="t"><div class="n">IQRA ONLINE ACADEMY</div><div class="m" id="imsg"></div></div><span id="iact"></span><button class="x" id="iclose" aria-label="Close">&times;</button></div>
+<div id="rbar"><div class="rt">Turn on daily reminders so the academy can remind you at 8:00 PM.</div><button id="renable">Allow</button><button id="rclose" aria-label="Close">&times;</button></div>
 <div id="splash"><img src="1-circ-512.png" alt=""><p>STUDENTS DAILY MONITORING</p></div>
 <iframe id="frame" src="https://script.google.com/macros/s/AKfycbwH-cFacz24HpNXoMNdsvXUXZ1hWgtp-MLJURh-1X7Kqm2rGTT7EjLqFfkQq3LXUdN5/exec" allow="clipboard-write"></iframe>
 <script>
@@ -63,6 +71,113 @@
     });
   })();
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function(){}); }
+</script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
+<script>
+/* Daily reminder bridge.
+   The app page runs inside the Apps Script frame, so it cannot register a service
+   worker for this origin. It asks this page (window.top) over postMessage and this
+   page does the permission, the token and the registration. */
+(function () {
+  var FB = {
+    apiKey: "AIzaSyCjS2cmRR-1-kGpFb3BZrDTyKtyLzhMRqA",
+    authDomain: "iqra-push-demo.firebaseapp.com",
+    projectId: "iqra-push-demo",
+    storageBucket: "iqra-push-demo.firebasestorage.app",
+    messagingSenderId: "32571238921",
+    appId: "1:32571238921:web:ac4b1098b4723aba8426d8"
+  };
+  var VAPID = "BC9rxDu7qBHaEOwOD8oydArDYEA8p60FO9MmN4s27zobZ8FqJrsj7L_3nIiSsrm5LA1mIPzkfw3Ueq5FShBtcGw";
+  var SEND = "https://script.google.com/macros/s/AKfycbyQ5KZmiEhqf8AO8-flttLioqZtOHGNl8sFh10EZVMRWSv-dBWz5JSiHHCMg9iEQT15/exec";
+  var KEY = 'iqra_rem_token';
+  var msg = null;
+  try { firebase.initializeApp(FB); msg = firebase.messaging(); } catch (e) {}
+
+  function token() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function perm() { return (window.Notification && Notification.permission) || 'default'; }
+  function state() {
+    return { iqraRem: 1, type: 'status', granted: perm() === 'granted', on: !!(perm() === 'granted' && token()), perm: perm(), supported: !!msg };
+  }
+  function reply(src, origin, extra) {
+    var o = state(); if (extra) for (var k in extra) o[k] = extra[k];
+    try { src.postMessage(o, origin || '*'); } catch (e) {}
+  }
+  function registerSW() {
+    return navigator.serviceWorker.register('sw.js', { scope: './' }).then(function () { return navigator.serviceWorker.ready; });
+  }
+  function getToken() {
+    return registerSW().then(function (reg) {
+      return msg.getToken({ vapidKey: VAPID, serviceWorkerRegistration: reg });
+    }).then(function (t) {
+      if (t) { try { localStorage.setItem(KEY, t); } catch (e) {} }
+      return t;
+    });
+  }
+  function pushToken(t) {
+    if (!t) return Promise.resolve();
+    return fetch(SEND, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ token: t })
+    }).catch(function () {});
+  }
+  function enable() {
+    if (!msg) return Promise.resolve(false);
+    return new Promise(function (res) {
+      if (perm() === 'granted') { res(true); return; }
+      Notification.requestPermission().then(function (p) { res(p === 'granted'); });
+    }).then(function (ok) {
+      if (!ok) return false;
+      return getToken().then(function (t) { return pushToken(t).then(function () { return !!t; }); });
+    }).catch(function () { return false; });
+  }
+  function sendTest() {
+    var t = token();
+    if (!t) return Promise.resolve(false);
+    return fetch(SEND, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ token: t, title: 'IQRA reminder', body: 'Test reminder from the app.' })
+    }).then(function () { return true; }).catch(function () { return false; });
+  }
+
+  var pending = null;
+  var bar = document.getElementById('rbar');
+  function showBar(src, origin) {
+    pending = { src: src, origin: origin };
+    document.body.classList.add('hasrem');
+  }
+  document.getElementById('rclose').onclick = function () {
+    document.body.classList.remove('hasrem');
+    if (pending) { reply(pending.src, pending.origin, { on: false }); pending = null; }
+  };
+  document.getElementById('renable').onclick = function () {
+    var p = pending; pending = null;
+    document.body.classList.remove('hasrem');
+    enable().then(function (ok) { if (p) reply(p.src, p.origin, { on: ok, justEnabled: ok }); });
+  };
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (!d || d.iqraRem !== 1) return;
+    var okOrigin = /^https:\/\/([a-z0-9-]+\.)*googleusercontent\.com$/.test(e.origin) ||
+                   e.origin === 'https://script.google.com' ||
+                   e.origin === 'https://iqra-push-demo.web.app';
+    if (!okOrigin) return;
+    if (d.want === 'status') { reply(e.source, e.origin); return; }
+    if (d.want === 'enable') {
+      if (perm() === 'granted') { enable().then(function (ok) { reply(e.source, e.origin, { on: ok }); }); }
+      else { showBar(e.source, e.origin); }
+      return;
+    }
+    if (d.want === 'test') { sendTest().then(function (ok) { reply(e.source, e.origin, { tested: ok }); }); }
+  });
+
+  /* If permission was already given (an older session), refresh the token quietly. */
+  if (perm() === 'granted' && !token()) { enable(); }
+})();
 </script>
 </body>
 </html>
