@@ -749,7 +749,7 @@ window.SCRIPT_FONTS = {"ml":[{"id":"manjari","name":"Manjari","family":"Manjari"
     var cur = S.fontScript || 'ml';
     var segs = FONT_SCRIPTS.map(function (sc) {
       return '<button type="button" class="' + (cur === sc.code ? 'on' : '') + '" style="font-family:' + sc.css +
-        '" onclick="setFontScript(\'' + sc.code + '\')">' + sc.label + '</button>';
+        '" dir="' + (sc.code === 'ar' ? 'rtl' : 'ltr') + '" onclick="setFontScript(\'' + sc.code + '\')">' + sc.label + '</button>';
     }).join('');
     var sc = FONT_SCRIPTS.filter(function (x) { return x.code === cur; })[0];
     var chosen = S[sc.key] || sc.fallback;
@@ -760,7 +760,7 @@ window.SCRIPT_FONTS = {"ml":[{"id":"manjari","name":"Manjari","family":"Manjari"
         (cur === 'ar' ? ';text-align:right' : '');
       return '<button type="button" class="fontrow' + (on ? ' on' : '') + '" onclick="' + sc.setter + '(\'' + f.id + '\')">' +
         '<span class="fmeta"><span class="fname" style="' + nameFam + '">' + f.name + '</span>' +
-        '<span class="fsample" style="' + sampFam + '"' + (cur === 'ar' ? ' dir="rtl"' : '') + '>' + sc.sample + '</span></span>' +
+        '<span class="fsample" style="' + sampFam + '" dir="' + (cur === 'ar' ? 'rtl' : 'ltr') + '">' + sc.sample + '</span></span>' +
         '<span class="fcheck">\u2713</span></button>';
     }).join('');
     return '<div class="card"><div class="card-title">' + t('fonts') + '</div>' +
