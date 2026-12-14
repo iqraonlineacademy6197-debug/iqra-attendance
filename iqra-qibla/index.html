@@ -738,12 +738,12 @@ window.I18N = {
     ok: 'حسنًا', copy: 'نسخ', copied: 'تم النسخ'
   }
 };
-window.SCRIPT_FONTS = {"ml":[{"id":"manjari","name":"Manjari","family":"Manjari","pv":"Manjari PV","default":true,"weights":["400","700"]},{"id":"notosansml","name":"Noto Sans Malayalam","family":"Noto Sans Malayalam","pv":"Noto Sans Malayalam PV","default":false,"weights":["400","700"]},{"id":"notoserifml","name":"Noto Serif Malayalam","family":"Noto Serif Malayalam","pv":"Noto Serif Malayalam PV","default":false,"weights":["400","700"]},{"id":"anekml","name":"Anek Malayalam","family":"Anek Malayalam","pv":"Anek Malayalam PV","default":false,"weights":["400","700"]},{"id":"baloo","name":"Baloo Chettan 2","family":"Baloo Chettan 2","pv":"Baloo Chettan 2 PV","default":false,"weights":["400","700"]},{"id":"gayathri","name":"Gayathri","family":"Gayathri","pv":"Gayathri PV","default":false,"weights":["400","700"]},{"id":"chilanka","name":"Chilanka","family":"Chilanka","pv":"Chilanka PV","default":false,"weights":["400"]},{"id":"arima","name":"Arima","family":"Arima","pv":"Arima PV","default":false,"weights":["400","700"]}],"en":[{"id":"manjari","name":"Manjari","family":"Manjari","pv":"Manjari","default":true,"weights":["400","700"]},{"id":"inter","name":"Inter","family":"Inter","pv":"Inter","default":false,"weights":["400","700"]},{"id":"poppins","name":"Poppins","family":"Poppins","pv":"Poppins","default":false,"weights":["400","700"]},{"id":"montserrat","name":"Montserrat","family":"Montserrat","pv":"Montserrat","default":false,"weights":["400","700"]},{"id":"roboto","name":"Roboto","family":"Roboto","pv":"Roboto","default":false,"weights":["400","700"]},{"id":"lato","name":"Lato","family":"Lato","pv":"Lato","default":false,"weights":["400","700"]},{"id":"merriweather","name":"Merriweather","family":"Merriweather","pv":"Merriweather","default":false,"weights":["400","700"]},{"id":"playfair","name":"Playfair Display","family":"Playfair Display","pv":"Playfair Display","default":false,"weights":["400","700"]}],"ar":[{"id":"system","name":"System default","family":"","pv":"","default":true,"weights":[]},{"id":"naskh","name":"Noto Naskh Arabic","family":"Noto Naskh Arabic","pv":"Noto Naskh Arabic PV","default":false,"weights":["400","700"]},{"id":"amiri","name":"Amiri","family":"Amiri","pv":"Amiri PV","default":false,"weights":["400","700"]},{"id":"scheherazade","name":"Scheherazade New","family":"Scheherazade New","pv":"Scheherazade New PV","default":false,"weights":["400","700"]},{"id":"cairo","name":"Cairo","family":"Cairo","pv":"Cairo PV","default":false,"weights":["400","700"]},{"id":"tajawal","name":"Tajawal","family":"Tajawal","pv":"Tajawal PV","default":false,"weights":["400","700"]},{"id":"notokufi","name":"Noto Kufi Arabic","family":"Noto Kufi Arabic","pv":"Noto Kufi Arabic PV","default":false,"weights":["400","700"]},{"id":"reemkufi","name":"Reem Kufi","family":"Reem Kufi","pv":"Reem Kufi PV","default":false,"weights":["400","700"]}]};
+window.SCRIPT_FONTS = {"ml":[{"id":"anekml","name":"Anek Malayalam","family":"Anek Malayalam","pv":"Anek Malayalam PV","default":true,"weights":["400","700"]}],"en":[{"id":"poppins","name":"Poppins","family":"Poppins","pv":"Poppins","default":true,"weights":["400","700"]}],"ar":[{"id":"naskh","name":"Noto Naskh Arabic","family":"Noto Naskh Arabic","pv":"Noto Naskh Arabic PV","default":true,"weights":["400","700"]}]};
   /* ---------- Font picker (one font per script) ---------- */
   var FONT_SCRIPTS = [
-    { code: 'ml', label: '\u0d2e\u0d32\u0d2f\u0d3e\u0d33\u0d02', css: 'var(--ml-font)', sample: 'ഇഖ്‍റഅ് ഓൺലൈൻ അക്കാദമി', key: 'mlFont', setter: 'setMlFont', fallback: 'manjari' },
-    { code: 'en', label: 'English', css: 'var(--en-font)', sample: 'Qibla Finder · Prayer Times', key: 'enFont', setter: 'setEnFont', fallback: 'manjari' },
-    { code: 'ar', label: '\u0627\u0644\u0639\u0631\u0628\u064a\u0629', css: 'var(--ar-font)', sample: 'أكادمية إقرأ · اتجاه القبلة', key: 'arFont', setter: 'setArFont', fallback: 'system' }
+    { code: 'ml', label: '\u0d2e\u0d32\u0d2f\u0d3e\u0d33\u0d02', css: 'var(--ml-font)', sample: 'ഇഖ്‍റഅ് ഓൺലൈൻ അക്കാദമി', key: 'mlFont', setter: 'setMlFont', fallback: 'anekml' },
+    { code: 'en', label: 'English', css: 'var(--en-font)', sample: 'Qibla Finder · Prayer Times', key: 'enFont', setter: 'setEnFont', fallback: 'poppins' },
+    { code: 'ar', label: '\u0627\u0644\u0639\u0631\u0628\u064a\u0629', css: 'var(--ar-font)', sample: 'أكادمية إقرأ · اتجاه القبلة', key: 'arFont', setter: 'setArFont', fallback: 'naskh' }
   ];
   function fontCard() {
     var cur = S.fontScript || 'ml';
@@ -1227,7 +1227,7 @@ window.HIJRI_MONTHS = {
     madhab: 'shafi',
     adj: { fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 },
     h24: false,
-    mlFont: 'manjari', enFont: 'manjari', arFont: 'system', fontScript: 'ml',
+    mlFont: 'anekml', enFont: 'poppins', arFont: 'naskh', fontScript: 'ml',
     notif: false,
     tasbeeh: 0,
     tasbeehTarget: 33,
@@ -1239,7 +1239,12 @@ window.HIJRI_MONTHS = {
   function load() {
     try {
       var raw = localStorage.getItem(LS);
-      if (raw) Object.assign(S, JSON.parse(raw));
+      if (raw) {
+        Object.assign(S, JSON.parse(raw));
+        if (S.mlFont === 'manjari') S.mlFont = 'anekml';
+        S.enFont = 'poppins';
+        if (S.arFont === 'system') S.arFont = 'naskh';
+      }
     } catch (e) {}
   }
   function save() {
@@ -1408,9 +1413,9 @@ window.HIJRI_MONTHS = {
   function render() {
     document.documentElement.setAttribute('data-theme', S.theme);
     document.documentElement.setAttribute('lang', S.lang);
-    document.documentElement.setAttribute('data-mlfont', S.mlFont || 'manjari');
-    document.documentElement.setAttribute('data-enfont', S.enFont || 'manjari');
-    document.documentElement.setAttribute('data-arfont', S.arFont || 'system');
+    document.documentElement.setAttribute('data-mlfont', S.mlFont || 'anekml');
+    document.documentElement.setAttribute('data-enfont', S.enFont || 'poppins');
+    document.documentElement.setAttribute('data-arfont', S.arFont || 'naskh');
     document.body.setAttribute('dir', S.lang === 'ar' ? 'rtl' : 'ltr');
     document.getElementById('brandName').textContent = 'QIBLA FINDER';
     document.getElementById('brandTag').textContent = 'An Initiative of IQRA ONLINE ACADEMY';
