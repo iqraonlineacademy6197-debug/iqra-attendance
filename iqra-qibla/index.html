@@ -1934,11 +1934,11 @@ window.HIJRI_MONTHS = {
   };
 
   var deferred = null, visible = false, hintShown = false;
-  var ios = (function () {
+  function isIOS() {
     var ua = navigator.userAgent || '';
     if (/iPad|iPhone|iPod/.test(ua)) return true;
     return navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
-  })();
+  }
 
   function lang() {
     var l = document.documentElement.getAttribute('lang');
@@ -1962,7 +1962,7 @@ window.HIJRI_MONTHS = {
     closeBtn.setAttribute('aria-label', d.close);
     btn.textContent = d.btn;
     if (deferred) { btn.hidden = false; }
-    else if (ios) { sub = d.ios; btn.hidden = true; }
+    else if (isIOS()) { sub = d.ios; btn.hidden = true; }
     else { sub = hintShown ? d.android : ''; btn.hidden = false; }
     subEl.textContent = sub;
     subEl.hidden = !sub;
@@ -2025,6 +2025,8 @@ window.HIJRI_MONTHS = {
     if (standalone() || flag(KEY_DONE) || flag(KEY_DISMISS)) return;
     show();
   }
+  /* one more paint after the page settles, so the how-to line matches the device */
+  window.addEventListener('load', function () { if (visible) paint(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
