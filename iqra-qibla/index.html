@@ -1880,10 +1880,12 @@ window.HIJRI_MONTHS = {
   };
 
   window.setLang = function (l) { S.lang = l; save(); render(); };
-  window.setMlFont = function (id) { S.mlFont = id; save(); render(); };
-  window.setEnFont = function (id) { S.enFont = id; save(); render(); };
-  window.setArFont = function (id) { S.arFont = id; save(); render(); };
-  window.setFontScript = function (s) { S.fontScript = s; render(); };
+  /* Re-render without throwing the reader back to the top of Settings. */
+  function softRender() { var y = window.scrollY; render(); window.scrollTo(0, y); }
+  window.setMlFont = function (id) { S.mlFont = id; save(); softRender(); };
+  window.setEnFont = function (id) { S.enFont = id; save(); softRender(); };
+  window.setArFont = function (id) { S.arFont = id; save(); softRender(); };
+  window.setFontScript = function (s) { S.fontScript = s; save(); softRender(); };
   window.setTheme = function (t2) { S.theme = t2; save(); render(); };
   window.setMethod = function (m) { S.method = m; save(); render(); };
   window.setMadhab = function (m) { S.madhab = m; save(); render(); };
