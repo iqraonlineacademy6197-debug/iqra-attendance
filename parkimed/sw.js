@@ -1,5 +1,5 @@
-const CACHE = 'parkimed-shell-v5';
-const ASSETS = ['./', './index.html', './4-pass1.html', './manifest.webmanifest', './4-icon-192.png', './5-icon-512.png'];
+const CACHE = 'parkimed-shell-v6';
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './4-icon-192.png', './5-icon-512.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
