@@ -3,7 +3,7 @@
   "short_name": "ParkiMed",
   "description": "Intelligent medication monitoring for Parkinson's disease. College research prototype, not a medical device.",
   "id": "/iqra-attendance/parkimed/",
-  "start_url": "./1-index.html",
+  "start_url": "./4-pass1.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
