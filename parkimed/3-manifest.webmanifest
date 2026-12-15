@@ -1,0 +1,32 @@
+{
+  "name": "ParkiMed AI",
+  "short_name": "ParkiMed",
+  "description": "Four phone checks estimate whether Parkinson's medication is working, fused by how good each signal is. College project prototype, not a medical device.",
+  "id": "/iqra-attendance/parkimed/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FDFCFB",
+  "theme_color": "#4D3533",
+  "lang": "en",
+  "categories": [
+    "health",
+    "medical",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
