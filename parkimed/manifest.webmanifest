@@ -1,14 +1,14 @@
 {
   "name": "ParkiMed AI",
   "short_name": "ParkiMed",
-  "description": "Four phone checks estimate whether Parkinson's medication is working, fused by how good each signal is. College project prototype, not a medical device.",
+  "description": "Intelligent medication monitoring for Parkinson's disease. College research prototype, not a medical device.",
   "id": "/iqra-attendance/parkimed/",
-  "start_url": "./",
+  "start_url": "./1-index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FDFCFB",
-  "theme_color": "#4D3533",
+  "background_color": "#F7FAFC",
+  "theme_color": "#0F2740",
   "lang": "en",
   "categories": [
     "health",
