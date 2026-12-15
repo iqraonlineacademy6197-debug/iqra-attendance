@@ -1,5 +1,5 @@
-const CACHE = 'parkimed-shell-v1';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './4-icon-192.png', './5-icon-512.png'];
+const CACHE = 'parkimed-shell-v3';
+const ASSETS = ['./', './index.html', './1-index.html', './manifest.webmanifest', './4-icon-192.png', './5-icon-512.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -23,7 +23,7 @@ self.addEventListener('fetch', event => {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
         return res;
-      }).catch(() => caches.match('./index.html'));
+      }).catch(() => caches.match('./1-index.html'));
     })
   );
 });
